@@ -43,6 +43,10 @@ class ModeSelectorResponsiveLayoutTests(unittest.TestCase):
 
     def test_both_mode_cards_keep_their_content_and_cta_inside_compact_bounds(self):
         self.assertEqual(
+            self.qml.count("implicitWidth: window.width < 1120 ? 280 : 520"),
+            2,
+        )
+        self.assertEqual(
             self.qml.count("implicitHeight: window.compactLayout ? 276 : 340"),
             2,
         )
