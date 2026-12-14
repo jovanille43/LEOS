@@ -363,7 +363,7 @@ class SessionFlowTests(unittest.TestCase):
 
     def test_mode_selector_adapts_outer_spacing_and_last_mode_accent(self):
         qml = (ROOT / "launcher/qml/ModeSelector.qml").read_text(encoding="utf-8")
-        self.assertIn("property bool compactLayout: window.height < 900 || window.width < 1120", qml)
+        self.assertIn("property bool compactLayout: window.height < 980 || window.width < 1120", qml)
         self.assertIn("anchors.margins: window.compactLayout ? 18 : 48", qml)
         self.assertIn("spacing: window.compactLayout ? 10 : 20", qml)
         self.assertIn('modeManager.lastMode === "gaming" ? window.colorBText : window.colorAText', qml)
