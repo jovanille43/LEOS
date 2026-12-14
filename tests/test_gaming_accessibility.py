@@ -60,10 +60,7 @@ class GamingAccessibilityTests(unittest.TestCase):
         )
 
     def test_game_tiles_are_responsive_and_source_labels_are_bounded(self):
-        self.assertIn(
-            "Math.max(220, Math.min(300, Math.floor(gameGrid.width / 3)))",
-            self.qml,
-        )
+        self.assertIn("cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))", self.qml)
         self.assertIn("cellHeight: 190", self.qml)
         self.assertIn("Layout.preferredWidth: 88", self.qml)
         self.assertIn("Layout.preferredHeight: 126", self.qml)
