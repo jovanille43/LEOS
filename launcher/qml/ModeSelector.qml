@@ -58,7 +58,7 @@ ApplicationWindow {
         return step.complete
     }).length
     // Keep the entire first-run and mode-selection flow visible on common laptop/TV modes.
-    property bool compactLayout: window.height < 900 || window.width < 1120
+    property bool compactLayout: window.height < 980 || window.width < 1120
 
 
     Component.onCompleted: {
