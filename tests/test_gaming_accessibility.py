@@ -137,6 +137,14 @@ class GamingAccessibilityTests(unittest.TestCase):
         self.assertIn("window.width < 1180 ? 230 : 280", self.qml)
         self.assertIn("Layout.minimumWidth: 210", self.qml)
 
+    def test_library_grid_and_directional_navigation_share_whole_visible_columns(self):
+        self.assertIn("function gameGridColumnCount()", self.qml)
+        self.assertIn("availableWidth < 480", self.qml)
+        self.assertIn("Math.round(availableWidth / 300)", self.qml)
+        self.assertIn("cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))", self.qml)
+        self.assertEqual(self.qml.count("const columns = window.gameGridColumnCount()"), 2)
+        self.assertNotIn("Math.floor(gameGrid.width / gameGrid.cellWidth)", self.qml)
+
     def test_gaming_main_frame_and_search_width_are_responsive(self):
         self.assertIn("anchors.margins: window.width < 1280 || window.height < 760 ? 20 : 34", self.qml)
         self.assertIn("spacing: window.height < 760 ? 15 : 22", self.qml)
