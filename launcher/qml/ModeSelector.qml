@@ -599,7 +599,7 @@ ApplicationWindow {
 
                     }
                     contentItem: Item {
-                        implicitWidth: window.width < 980 ? 280 : 520
+                        implicitWidth: window.width < 1120 ? 280 : 520
                         implicitHeight: window.compactLayout ? 276 : 340
                         ColumnLayout {
                             anchors.fill: parent
@@ -868,7 +868,7 @@ ApplicationWindow {
 
                     }
                     contentItem: Item {
-                        implicitWidth: window.width < 980 ? 280 : 520
+                        implicitWidth: window.width < 1120 ? 280 : 520
                         implicitHeight: window.compactLayout ? 276 : 340
                         ColumnLayout {
                             anchors.fill: parent
