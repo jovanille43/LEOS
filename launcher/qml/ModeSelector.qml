@@ -57,6 +57,8 @@ ApplicationWindow {
     property int firstRunCompletedCount: firstRunSteps.filter(function(step) {
         return step.complete
     }).length
+    // Keep the entire first-run and mode-selection flow visible on common laptop/TV modes.
+    property bool compactLayout: window.height < 900 || window.width < 1120
 
 
     Component.onCompleted: {
@@ -337,17 +339,17 @@ ApplicationWindow {
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: window.width < 1120 ? 24 : 48
-            spacing: window.height < 760 ? 14 : 20
+            anchors.margins: window.compactLayout ? 18 : 48
+            spacing: window.compactLayout ? 10 : 20
 
             ColumnLayout {
                 Layout.alignment: Qt.AlignHCenter
-                spacing: 5
+                spacing: window.compactLayout ? 3 : 5
 
                 Label {
                     text: "LEOS"
                     color: window.themeColors.text
-                    font.pixelSize: 39
+                    font.pixelSize: window.compactLayout ? 32 : 39
                     font.weight: Font.Black
                     font.letterSpacing: 9
                     Layout.alignment: Qt.AlignHCenter
@@ -355,39 +357,39 @@ ApplicationWindow {
                 Label {
                     text: "CHOISISSEZ VOTRE EXPÉRIENCE"
                     color: window.muted
-                    font.pixelSize: 13
-                    font.letterSpacing: 3
+                    font.pixelSize: window.compactLayout ? 11 : 13
+                    font.letterSpacing: window.compactLayout ? 2 : 3
                     Layout.alignment: Qt.AlignHCenter
                 }
                 Label {
                     text: window.currentDate.toLocaleTimeString(Qt.locale("fr_FR"), "HH:mm")
                     color: window.themeColors.text
-                    font.pixelSize: 48
+                    font.pixelSize: window.compactLayout ? 36 : 48
                     font.weight: Font.Light
                     font.letterSpacing: 2
                     Layout.alignment: Qt.AlignHCenter
-                    topPadding: 5
+                    topPadding: window.compactLayout ? 2 : 5
                 }
                 Label {
                     text: window.currentDate.toLocaleDateString(Qt.locale("fr_FR"), "dddd d MMMM yyyy")
                     color: window.muted
-                    font.pixelSize: 13
+                    font.pixelSize: window.compactLayout ? 11 : 13
                     Layout.alignment: Qt.AlignHCenter
                 }
                 Label {
                     text: "DERNIÈRE SESSION : " +
                           (modeManager.lastMode === "gaming" ? "GAMING MODE" : "DESKTOP MODE")
                     color: modeManager.lastMode === "gaming" ? window.colorBText : window.colorAText
-                    font.pixelSize: 12
-                    font.letterSpacing: 1.5
+                    font.pixelSize: window.compactLayout ? 10 : 12
+                    font.letterSpacing: window.compactLayout ? 1.1 : 1.5
                     Layout.alignment: Qt.AlignHCenter
-                    topPadding: 4
+                    topPadding: window.compactLayout ? 2 : 4
                 }
             }
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 104
+                Layout.preferredHeight: window.compactLayout ? 92 : 104
                 visible: !modeSelectorController.onboardingComplete
                 radius: 15
                 color: window.themeColors.surface
@@ -395,12 +397,12 @@ ApplicationWindow {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.margins: 18
-                    spacing: 16
+                    anchors.margins: window.compactLayout ? 14 : 18
+                    spacing: window.compactLayout ? 8 : 16
 
                     ColumnLayout {
                         Layout.fillWidth: true
-                        spacing: 5
+                        spacing: window.compactLayout ? 3 : 5
 
                         Label {
                             text: "BIENVENUE DANS LEOS"
@@ -412,14 +414,14 @@ ApplicationWindow {
                         Label {
                             text: "Un seul système, deux expériences : Desktop pour le quotidien et Gaming pour jouer."
                             color: window.themeColors.text
-                            font.pixelSize: 13
+                            font.pixelSize: window.compactLayout ? 12 : 13
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
                         Label {
                             text: "Tes applications restent ouvertes. Aucun réglage KDE ni logiciel facultatif n'est modifié sans ton accord."
                             color: window.muted
-                            font.pixelSize: 12
+                            font.pixelSize: window.compactLayout ? 11 : 12
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
@@ -448,7 +450,7 @@ ApplicationWindow {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 82
+                Layout.preferredHeight: window.compactLayout ? 70 : 82
                 radius: 14
                 color: window.themeColors.surface
                 border.color: window.themeColors.border
@@ -458,15 +460,15 @@ ApplicationWindow {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 12
-                    spacing: 7
+                    anchors.margins: window.compactLayout ? 9 : 12
+                    spacing: window.compactLayout ? 5 : 7
 
                     RowLayout {
                         Layout.fillWidth: true
                         Label {
                             text: "ÉTAT DU PREMIER DÉMARRAGE"
                             color: window.themeColors.text
-                            font.pixelSize: 12
+                            font.pixelSize: window.compactLayout ? 11 : 12
                             font.weight: Font.Bold
                             font.letterSpacing: 1.1
                         }
@@ -474,7 +476,7 @@ ApplicationWindow {
                         Label {
                             text: window.firstRunCompletedCount + "/3 ÉTAPES"
                             color: window.colorAText
-                            font.pixelSize: 11
+                            font.pixelSize: window.compactLayout ? 10 : 11
                             font.weight: Font.Bold
                             font.letterSpacing: 0.8
                         }
@@ -531,7 +533,7 @@ ApplicationWindow {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                spacing: 24
+                spacing: window.compactLayout ? 14 : 24
 
                 Button {
                     id: desktopCard
@@ -598,11 +600,11 @@ ApplicationWindow {
                     }
                     contentItem: Item {
                         implicitWidth: window.width < 980 ? 280 : 520
-                        implicitHeight: window.height < 760 ? 300 : 340
+                        implicitHeight: window.compactLayout ? 276 : 340
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: window.width < 980 ? 18 : 27
-                            spacing: 12
+                            anchors.margins: window.compactLayout ? (window.width < 980 ? 14 : 18) : 27
+                            spacing: window.compactLayout ? 8 : 12
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 9
@@ -774,8 +776,8 @@ ApplicationWindow {
                             }
                             Rectangle {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 46
-                                radius: 11
+                                Layout.preferredHeight: window.compactLayout ? 40 : 46
+                                radius: window.compactLayout ? 9 : 11
                                 color: desktopCard.activeFocus || desktopCard.hovered ? window.themeColors.surface_elevated : window.themeColors.surface
                                 border.width: desktopCard.activeFocus ? 1.5 : 1
                                 border.color: desktopCard.activeFocus || desktopCard.hovered ? window.colorA : window.themeColors.border
@@ -867,11 +869,11 @@ ApplicationWindow {
                     }
                     contentItem: Item {
                         implicitWidth: window.width < 980 ? 280 : 520
-                        implicitHeight: window.height < 760 ? 300 : 340
+                        implicitHeight: window.compactLayout ? 276 : 340
                         ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: window.width < 980 ? 18 : 27
-                            spacing: 12
+                            anchors.margins: window.compactLayout ? (window.width < 980 ? 14 : 18) : 27
+                            spacing: window.compactLayout ? 8 : 12
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 9
@@ -1068,8 +1070,8 @@ ApplicationWindow {
                             }
                             Rectangle {
                                 Layout.fillWidth: true
-                                Layout.preferredHeight: 46
-                                radius: 11
+                                Layout.preferredHeight: window.compactLayout ? 40 : 46
+                                radius: window.compactLayout ? 9 : 11
                                 color: gamingCard.activeFocus || gamingCard.hovered ? window.themeColors.surface_elevated : window.themeColors.surface
                                 border.width: gamingCard.activeFocus ? 1.5 : 1
                                 border.color: gamingCard.activeFocus || gamingCard.hovered ? window.colorB : window.themeColors.border
@@ -1101,20 +1103,26 @@ ApplicationWindow {
             Label {
                 text: modeManager.status
                 color: window.colorBText
-                font.pixelSize: 14
+                font.pixelSize: window.compactLayout ? 12 : 14
                 Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
             }
             Label {
                 text: "LEOS · Une seule session Desktop/Gaming · Aucune application ne sera fermée automatiquement"
                 color: window.themeColors.muted_text
-                font.pixelSize: 12
+                font.pixelSize: window.compactLayout ? 10 : 12
                 Layout.alignment: Qt.AlignHCenter
             }
             Label {
                 text: modeSelectorController.gamepadStatus
                 color: window.themeColors.muted_text
-                font.pixelSize: 11
+                font.pixelSize: window.compactLayout ? 10 : 11
                 Layout.alignment: Qt.AlignHCenter
+                Layout.fillWidth: true
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
             }
         }
 
