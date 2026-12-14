@@ -859,8 +859,11 @@ ApplicationWindow {
                 Button {
                     id: notificationCenterButton
                     text: leos.unreadNotificationCount > 0
-                          ? "NOTIFICATIONS · " + leos.unreadNotificationCount
-                          : "NOTIFICATIONS"
+                          ? (window.width < 1024 ? "NOTIFS · " : "NOTIFICATIONS · ") + leos.unreadNotificationCount
+                          : (window.width < 1024 ? "NOTIFS" : "NOTIFICATIONS")
+                    Accessible.name: leos.unreadNotificationCount > 0
+                                     ? "Ouvrir les notifications LEOS, " + leos.unreadNotificationCount + " non lues"
+                                     : "Ouvrir le centre de notifications LEOS"
                     onClicked: {
                         if (!leos.openNotificationCentre())
                             statusText.text = "Centre de notifications indisponible."
@@ -885,7 +888,12 @@ ApplicationWindow {
 
                 Button {
                     id: notificationSilenceButton
-                    text: leos.silentNotificationsInGaming ? "SILENCE ACTIVÉ" : "ALERTES AUTORISÉES"
+                    text: leos.silentNotificationsInGaming
+                          ? (window.width < 1024 ? "SILENCE" : "SILENCE ACTIVÉ")
+                          : (window.width < 1024 ? "ALERTES" : "ALERTES AUTORISÉES")
+                    Accessible.name: leos.silentNotificationsInGaming
+                                     ? "Désactiver le silence des notifications dans Gaming"
+                                     : "Activer le silence des notifications dans Gaming"
                     onClicked: leos.toggleSilentNotifications()
                     background: Rectangle {
                         radius: 10
@@ -908,7 +916,8 @@ ApplicationWindow {
 
                 Button {
                     id: quickPanelButton
-                    text: "PANNEAU RAPIDE  ☰"
+                    text: window.width < 1024 ? "RAPIDE  ☰" : "PANNEAU RAPIDE  ☰"
+                    Accessible.name: "Ouvrir le panneau rapide LEOS"
                     onClicked: {
                         quickPanel.visible = !quickPanel.visible
                         quickPanelFocusIndex = 0
