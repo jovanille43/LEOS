@@ -15,7 +15,7 @@ class ModeSelectorResponsiveLayoutTests(unittest.TestCase):
 
     def test_compact_layout_covers_short_and_narrow_displays(self):
         self.assertIn(
-            "property bool compactLayout: window.height < 900 || window.width < 1120",
+            "property bool compactLayout: window.height < 980 || window.width < 1120",
             self.qml,
         )
 
