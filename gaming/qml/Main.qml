@@ -115,6 +115,13 @@ ApplicationWindow {
                        info.duplicateCount, info.duplicateSources)
     }
 
+    function gameGridColumnCount() {
+        const availableWidth = Math.max(0, gameGrid.width)
+        if (availableWidth < 480)
+            return 1
+        return Math.max(2, Math.min(8, Math.round(availableWidth / 300)))
+    }
+
     function clearSelection() {
         selectedIndex = -1
         selectedTitle = ""
@@ -151,7 +158,7 @@ ApplicationWindow {
     function moveSelection(direction) {
         if (gameGrid.count < 1)
             return
-        const columns = Math.max(1, Math.floor(gameGrid.width / gameGrid.cellWidth))
+        const columns = window.gameGridColumnCount()
         let next = selectedIndex < 0 ? 0 : selectedIndex
         if (direction === "left")
             next -= 1
@@ -278,7 +285,7 @@ ApplicationWindow {
             }
             return
         }
-        const columns = Math.max(1, Math.floor(gameGrid.width / gameGrid.cellWidth))
+        const columns = window.gameGridColumnCount()
         if (action === "up" && (selectedIndex < 0 || selectedIndex < columns)) {
             focusToolbar(0)
             return
@@ -1476,7 +1483,7 @@ ApplicationWindow {
                             id: gameGrid
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            cellWidth: Math.max(220, Math.min(300, Math.floor(gameGrid.width / 3)))
+                            cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))
                             cellHeight: 190
                             clip: true
                             model: gameLibrary
