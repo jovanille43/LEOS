@@ -142,6 +142,20 @@ class GamingAccessibilityTests(unittest.TestCase):
         self.assertEqual(self.qml.count("const columns = window.gameGridColumnCount()"), 2)
         self.assertNotIn("Math.floor(gameGrid.width / gameGrid.cellWidth)", self.qml)
 
+    def test_gaming_header_shortens_visible_labels_without_losing_accessible_names(self):
+        for expression in (
+            'window.width < 1024 ? "NOTIFS"',
+            'window.width < 1024 ? "SILENCE"',
+            'window.width < 1024 ? "ALERTES"',
+            'window.width < 1024 ? "RAPIDE  ☰"',
+            'Accessible.name: "Ouvrir le panneau rapide LEOS"',
+            'Ouvrir le centre de notifications LEOS',
+        ):
+            with self.subTest(expression=expression):
+                self.assertIn(expression, self.qml)
+        self.assertIn("Désactiver le silence des notifications dans Gaming", self.qml)
+        self.assertIn("Activer le silence des notifications dans Gaming", self.qml)
+
     def test_gaming_main_frame_and_search_width_are_responsive(self):
         self.assertIn("anchors.margins: window.width < 1280 || window.height < 760 ? 20 : 34", self.qml)
         self.assertIn("spacing: window.height < 760 ? 15 : 22", self.qml)
