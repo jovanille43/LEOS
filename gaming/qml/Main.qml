@@ -115,6 +115,13 @@ ApplicationWindow {
                        info.duplicateCount, info.duplicateSources)
     }
 
+    function gameGridColumnCount() {
+        const availableWidth = Math.max(0, gameGrid.width)
+        if (availableWidth < 480)
+            return 1
+        return Math.max(2, Math.min(8, Math.round(availableWidth / 300)))
+    }
+
     function clearSelection() {
         selectedIndex = -1
         selectedTitle = ""
@@ -151,7 +158,7 @@ ApplicationWindow {
     function moveSelection(direction) {
         if (gameGrid.count < 1)
             return
-        const columns = Math.max(1, Math.floor(gameGrid.width / gameGrid.cellWidth))
+        const columns = window.gameGridColumnCount()
         let next = selectedIndex < 0 ? 0 : selectedIndex
         if (direction === "left")
             next -= 1
@@ -278,7 +285,7 @@ ApplicationWindow {
             }
             return
         }
-        const columns = Math.max(1, Math.floor(gameGrid.width / gameGrid.cellWidth))
+        const columns = window.gameGridColumnCount()
         if (action === "up" && (selectedIndex < 0 || selectedIndex < columns)) {
             focusToolbar(0)
             return
@@ -852,8 +859,11 @@ ApplicationWindow {
                 Button {
                     id: notificationCenterButton
                     text: leos.unreadNotificationCount > 0
-                          ? "NOTIFICATIONS · " + leos.unreadNotificationCount
-                          : "NOTIFICATIONS"
+                          ? (window.width < 1024 ? "NOTIFS · " : "NOTIFICATIONS · ") + leos.unreadNotificationCount
+                          : (window.width < 1024 ? "NOTIFS" : "NOTIFICATIONS")
+                    Accessible.name: leos.unreadNotificationCount > 0
+                                     ? "Ouvrir les notifications LEOS, " + leos.unreadNotificationCount + " non lues"
+                                     : "Ouvrir le centre de notifications LEOS"
                     onClicked: {
                         if (!leos.openNotificationCentre())
                             statusText.text = "Centre de notifications indisponible."
@@ -878,7 +888,12 @@ ApplicationWindow {
 
                 Button {
                     id: notificationSilenceButton
-                    text: leos.silentNotificationsInGaming ? "SILENCE ACTIVÉ" : "ALERTES AUTORISÉES"
+                    text: leos.silentNotificationsInGaming
+                          ? (window.width < 1024 ? "SILENCE" : "SILENCE ACTIVÉ")
+                          : (window.width < 1024 ? "ALERTES" : "ALERTES AUTORISÉES")
+                    Accessible.name: leos.silentNotificationsInGaming
+                                     ? "Désactiver le silence des notifications dans Gaming"
+                                     : "Activer le silence des notifications dans Gaming"
                     onClicked: leos.toggleSilentNotifications()
                     background: Rectangle {
                         radius: 10
@@ -901,7 +916,8 @@ ApplicationWindow {
 
                 Button {
                     id: quickPanelButton
-                    text: "PANNEAU RAPIDE  ☰"
+                    text: window.width < 1024 ? "RAPIDE  ☰" : "PANNEAU RAPIDE  ☰"
+                    Accessible.name: "Ouvrir le panneau rapide LEOS"
                     onClicked: {
                         quickPanel.visible = !quickPanel.visible
                         quickPanelFocusIndex = 0
@@ -1476,7 +1492,7 @@ ApplicationWindow {
                             id: gameGrid
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            cellWidth: Math.max(220, Math.min(300, Math.floor(gameGrid.width / 3)))
+                            cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))
                             cellHeight: 190
                             clip: true
                             model: gameLibrary

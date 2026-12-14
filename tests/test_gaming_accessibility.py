@@ -60,10 +60,7 @@ class GamingAccessibilityTests(unittest.TestCase):
         )
 
     def test_game_tiles_are_responsive_and_source_labels_are_bounded(self):
-        self.assertIn(
-            "Math.max(220, Math.min(300, Math.floor(gameGrid.width / 3)))",
-            self.qml,
-        )
+        self.assertIn("cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))", self.qml)
         self.assertIn("cellHeight: 190", self.qml)
         self.assertIn("Layout.preferredWidth: 88", self.qml)
         self.assertIn("Layout.preferredHeight: 126", self.qml)
@@ -136,6 +133,28 @@ class GamingAccessibilityTests(unittest.TestCase):
         self.assertIn("window.width < 1180 ? 150 : 190", self.qml)
         self.assertIn("window.width < 1180 ? 230 : 280", self.qml)
         self.assertIn("Layout.minimumWidth: 210", self.qml)
+
+    def test_library_grid_and_directional_navigation_share_whole_visible_columns(self):
+        self.assertIn("function gameGridColumnCount()", self.qml)
+        self.assertIn("availableWidth < 480", self.qml)
+        self.assertIn("Math.round(availableWidth / 300)", self.qml)
+        self.assertIn("cellWidth: Math.max(1, Math.floor(gameGrid.width / window.gameGridColumnCount()))", self.qml)
+        self.assertEqual(self.qml.count("const columns = window.gameGridColumnCount()"), 2)
+        self.assertNotIn("Math.floor(gameGrid.width / gameGrid.cellWidth)", self.qml)
+
+    def test_gaming_header_shortens_visible_labels_without_losing_accessible_names(self):
+        for expression in (
+            'window.width < 1024 ? "NOTIFS"',
+            'window.width < 1024 ? "SILENCE"',
+            'window.width < 1024 ? "ALERTES"',
+            'window.width < 1024 ? "RAPIDE  ☰"',
+            'Accessible.name: "Ouvrir le panneau rapide LEOS"',
+            'Ouvrir le centre de notifications LEOS',
+        ):
+            with self.subTest(expression=expression):
+                self.assertIn(expression, self.qml)
+        self.assertIn("Désactiver le silence des notifications dans Gaming", self.qml)
+        self.assertIn("Activer le silence des notifications dans Gaming", self.qml)
 
     def test_gaming_main_frame_and_search_width_are_responsive(self):
         self.assertIn("anchors.margins: window.width < 1280 || window.height < 760 ? 20 : 34", self.qml)
